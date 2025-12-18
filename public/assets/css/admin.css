@@ -1,0 +1,191 @@
+/* public/assets/css/admin.css */
+
+/* ========================================= */
+/* 1. ALGEMENE FORMULIER STYLING             */
+/* ========================================= */
+
+/* Inputs, Selects & Textareas */
+.form-control {
+    width: 100%;
+    padding: 10px 15px; /* Ruime padding zoals search-input */
+    font-size: 0.95rem;
+    font-family: inherit;
+    color: var(--text-main);
+    
+    /* Search-input stijl: Lichtgrijze achtergrond */
+    background-color: var(--body-bg); 
+    border: 1px solid var(--border-color);
+    
+    /* Search-input stijl: Ronding */
+    border-radius: 8px; 
+    
+    transition: all 0.2s ease-in-out;
+    box-sizing: border-box;
+}
+
+/* Focus effect: Wordt wit met paarse rand (Net als zoekbalk) */
+.form-control:focus {
+    outline: none;
+    background-color: var(--card-bg); /* Wit bij focus */
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(93, 85, 250, 0.1);
+}
+
+/* Labels */
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--text-main);
+    font-size: 0.9rem;
+}
+
+/* Hulpteksten */
+small.text-muted {
+    display: block;
+    margin-top: 5px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+/* Groepen */
+.form-group {
+    margin-bottom: 20px;
+}
+
+/* ========================================= */
+/* 2. DROPDOWNS (SELECT)                     */
+/* ========================================= */
+select.form-control {
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23333%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+    background-repeat: no-repeat;
+    background-position: right 15px top 50%;
+    background-size: 10px auto;
+    padding-right: 35px; /* Ruimte voor pijltje */
+}
+
+/* ========================================= */
+/* 3. CHECKBOXES                             */
+/* ========================================= */
+input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px; /* Iets ronder */
+    background-color: var(--body-bg);
+    cursor: pointer;
+    vertical-align: middle;
+    margin-right: 8px;
+    position: relative;
+    transition: all 0.2s;
+}
+
+input[type="checkbox"]:checked {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+input[type="checkbox"]:checked::after {
+    content: '\f00c'; /* FontAwesome Check */
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    color: white;
+    font-size: 12px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Checkbox container in lijsten */
+label.cursor-pointer {
+    display: flex;
+    align-items: flex-start;
+    padding: 8px;
+    border-radius: 6px;
+    transition: background 0.1s;
+}
+
+label.cursor-pointer:hover {
+    background-color: #eef0f5;
+}
+
+/* ========================================= */
+/* 4. OVERIGE ADMIN ONDERDELEN               */
+/* ========================================= */
+
+/* Statistiek Kaarten */
+.stat-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: transform 0.2s;
+}
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+.stat-icon {
+    width: 60px; height: 60px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem; flex-shrink: 0;
+}
+.stat-icon.blue { background: rgba(52, 152, 219, 0.1); color: #3498db; }
+.stat-icon.green { background: rgba(46, 204, 113, 0.1); color: #2ecc71; }
+.stat-icon.purple { background: rgba(155, 89, 182, 0.1); color: #9b59b6; }
+.stat-icon.orange { background: rgba(230, 126, 34, 0.1); color: #e67e22; }
+.stat-details h3 { margin: 0; font-size: 1.8rem; color: var(--text-main); }
+.stat-details p { margin: 5px 0 0 0; color: var(--text-muted); font-size: 0.9rem; }
+
+/* Charts */
+.admin-chart-wrapper {
+    display: flex; height: 250px; align-items: flex-end; gap: 2%;
+    padding: 20px 10px; border-bottom: 1px solid var(--border-color); margin-bottom: 10px;
+}
+.chart-column {
+    flex: 1; display: flex; flex-direction: column; justify-content: flex-end;
+    height: 100%; position: relative;
+}
+.chart-bar {
+    width: 100%; background-color: var(--primary-color); border-radius: 4px 4px 0 0;
+    transition: height 0.6s ease, opacity 0.2s; min-height: 4px; opacity: 0.8;
+}
+.chart-bar:hover { opacity: 1; background-color: var(--primary-hover); }
+.chart-bar::after {
+    content: attr(data-value); position: absolute; top: -30px; left: 50%; transform: translateX(-50%);
+    background: #333; color: white; padding: 4px 8px; border-radius: 4px; font-size: 0.75rem;
+    opacity: 0; transition: opacity 0.2s; white-space: nowrap; pointer-events: none;
+}
+.chart-bar:hover::after { opacity: 1; }
+.chart-label {
+    text-align: center; margin-top: 10px; font-size: 0.75rem; color: var(--text-muted);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* Tabellen */
+.admin-table { width: 100%; border-collapse: collapse; }
+.admin-table th {
+    text-align: left; padding: 15px; background-color: #f8f9fa; color: var(--text-muted);
+    font-weight: 600; border-bottom: 2px solid var(--border-color); font-size: 0.85rem; text-transform: uppercase;
+}
+.admin-table td { padding: 15px; border-bottom: 1px solid var(--border-color); vertical-align: middle; font-size: 0.95rem; }
+.admin-table tr:hover td { background-color: #fcfcfc; }
+.admin-user-cell { display: flex; align-items: center; gap: 15px; }
+.admin-table-wrapper { overflow-x: auto; width: 100%; }
+
+/* Types */
+.type-list { display: flex; flex-direction: column; gap: 10px; }
+.type-item { display: flex; align-items: center; gap: 15px; padding: 10px; border-bottom: 1px solid #f0f0f0; }
+.type-color { width: 12px; height: 12px; border-radius: 50%; }
+.type-name { flex: 1; font-weight: 500; }
+.type-count { font-weight: bold; }

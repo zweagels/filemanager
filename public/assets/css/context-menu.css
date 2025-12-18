@@ -1,0 +1,96 @@
+/* public/assets/css/context-menu.css */
+
+.context-menu {
+    position: absolute;
+    z-index: 100000; /* Extreem hoog om altijd bovenop te liggen */
+    width: 220px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    padding: 8px 0;
+    display: none; 
+    border: 1px solid rgba(0,0,0,0.08);
+    font-family: 'Segoe UI', sans-serif;
+    transform-origin: top left;
+}
+
+.context-menu.visible {
+    display: block;
+    animation: menuFadeIn 0.1s ease-out forwards;
+}
+
+@keyframes menuFadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.context-menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.context-menu li {
+    padding: 10px 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-main);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background 0.1s;
+}
+
+.context-menu li:hover {
+    background-color: #f5f7fa;
+    color: var(--primary-color);
+}
+
+/* Iconen Styling */
+.context-menu li i {
+    font-size: 1rem;
+    width: 20px;
+    text-align: center;
+    color: #a0a0a0;
+    transition: color 0.1s;
+}
+
+.context-menu li:hover i {
+    color: var(--primary-color);
+}
+
+/* Divider lijn */
+.context-menu .menu-divider {
+    height: 1px;
+    background-color: #eee;
+    margin: 6px 0;
+}
+
+/* Gevaarlijke acties (Verwijderen) */
+.context-menu li.menu-item-danger {
+    color: var(--danger-color);
+}
+
+.context-menu li.menu-item-danger i {
+    color: var(--danger-color);
+    opacity: 0.7;
+}
+
+.context-menu li.menu-item-danger:hover {
+    background-color: #fff5f5;
+    color: #c0392b;
+}
+
+.context-menu li.menu-item-danger:hover i {
+    color: #c0392b;
+    opacity: 1;
+}
+
+/* Specifieke items verbergen/tonen op basis van context */
+.file-only-item, 
+.folder-only-item, 
+.album-only-item, 
+.album-or-category-item {
+    display: none;
+}

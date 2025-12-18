@@ -1,0 +1,113 @@
+/* public/assets/css/settings.css */
+
+/* De Tabs Navigatie */
+.settings-tabs {
+    display: flex;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 20px;
+    gap: 20px;
+    overflow-x: auto; /* Scrollbaar op mobiel */
+    white-space: nowrap;
+    padding-bottom: 5px; /* Ruimte voor scrollbar */
+    -webkit-overflow-scrolling: touch;
+}
+
+.tab-link {
+    background: none;
+    border: none;
+    padding: 10px 5px;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.tab-link:hover {
+    color: var(--primary-color);
+}
+
+.tab-link.active {
+    color: var(--primary-color);
+    border-bottom-color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* De Inhoud van de Tabs */
+.tab-content {
+    display: none;
+    animation: fadeIn 0.2s ease;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* Switches (Aan/Uit knopjes) */
+.switch-group {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background: #f9f9f9;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 46px;
+    height: 24px;
+    flex-shrink: 0; /* Voorkom dat switch krimpt */
+}
+
+.switch input { opacity: 0; width: 0; height: 0; }
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 34px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px; width: 18px;
+    left: 3px; bottom: 3px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked + .slider { background-color: var(--primary-color); }
+input:checked + .slider:before { transform: translateX(22px); }
+
+/* --- RESPONSIVE FIXES --- */
+@media (max-width: 768px) {
+    /* Modal op volledig scherm bijna */
+    .modal-content {
+        width: 95% !important;
+        max-height: 90vh !important;
+        padding: 20px !important;
+    }
+
+    /* Columns onder elkaar zetten */
+    #tab-profile form > div[style*="display: flex"] {
+        flex-direction: column;
+        gap: 10px !important;
+    }
+    
+    .switch-group {
+        flex-direction: row; /* Blijft naast elkaar voor switch */
+        gap: 15px;
+    }
+    
+    .switch-group div {
+        font-size: 0.9rem;
+    }
+}

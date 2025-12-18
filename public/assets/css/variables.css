@@ -1,0 +1,82 @@
+/* public/assets/css/variables.css */
+
+:root {
+    /* --- KLEURENPALET --- */
+    --primary-color: #5d55fa;       /* Hoofdkleur (Paars/Blauw) */
+    --primary-hover: #4b44cc;
+    
+    /* Sidebar */
+    --sidebar-bg: #1e1e2d;          
+    --sidebar-text: #a2a3b7;        
+    --sidebar-active: #5d55fa;      
+    
+    /* Layout & Achtergronden */
+    --body-bg: #f5f6fa;             /* Lichte achtergrond */
+    --card-bg: #ffffff;             /* Witte tegels */
+    --header-bg: #ffffff;           /* Witte header voor beter contrast */
+    
+    /* Tekst */
+    --text-main: #2c3e50;           /* Iets donkerder voor leesbaarheid */
+    --text-muted: #8898aa;
+    
+    /* Status Kleuren */
+    --border-color: #e9ecef;
+    --danger-color: #dc3545;        /* Rood (Delete) */
+    --success-color: #2dce89;       /* Groen (Succes) */
+    --warning-color: #ffc107;       /* Oranje/Geel (Warning) */
+    --favorite-color: #ffc107;      /* Goud (Ster) */
+
+    /* --- BESTANDSTYPE KLEUREN (NIEUW) --- */
+    --color-pdf: #e74c3c;           /* Rood */
+    --color-word: #2b579a;          /* Blauw */
+    --color-excel: #217346;         /* Groen */
+    --color-ppt: #d24726;           /* Oranje */
+    --color-image: #8e44ad;         /* Paars */
+    --color-video: #e67e22;         /* Donker Oranje */
+    --color-audio: #1abc9c;         /* Turkoois */
+    --color-zip: #f39c12;           /* Geel/Oranje */
+    --color-code: #34495e;          /* Donkergrijs */
+    --color-text: #95a5a6;          /* Grijs */
+
+    /* --- MAP KLEUR --- */
+    /* Warm geel/oranje voor duidelijk map-onderscheid */
+    --folder-color: #f1c40f;        
+
+    /* --- AFMETINGEN --- */
+    --sidebar-width: 260px;
+    --header-height: 70px;
+    --border-radius: 12px;          /* Iets ronder */
+
+    /* --- SKELETON LOADING --- */
+    --skeleton-bg: #e0e0e0;
+    --skeleton-highlight: #f0f0f0;
+
+    /* --- SCROLLBARS --- */
+    --scrollbar-bg: #f1f1f1;
+    --scrollbar-thumb: #c1c1c1;
+    --scrollbar-thumb-hover: #a8a8a8;
+}
+
+/* --- DARK MODE --- */
+body.dark-mode {
+    --body-bg: #151521;
+    --card-bg: #1e1e2d;
+    --header-bg: #1e1e2d;
+    
+    --text-main: #e2e2ea;
+    --text-muted: #92929f;
+    --border-color: #2d2d3f;
+
+    /* Dark Mode Skeleton */
+    --skeleton-bg: #2d2d3f;
+    --skeleton-highlight: #3f3957;
+
+    /* Dark Mode Scrollbar */
+    --scrollbar-bg: #151521;
+    --scrollbar-thumb: #3f3957;
+    --scrollbar-thumb-hover: #5d55fa;
+    
+    /* Folder blijft geel, maar iets minder fel in dark mode mag, 
+       maar voor herkenbaarheid houden we hem goud/geel */
+    --folder-color: #f39c12; 
+}
